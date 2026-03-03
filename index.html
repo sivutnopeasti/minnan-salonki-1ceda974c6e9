@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minnan salonki | Kampaamo Vaasa</title>
+  <meta name="description" content="Minnan salonki on kampaamo Vaasassa. Leikkaukset, värikäsittelyt ja kampaukset. Palvelemme arkisin klo 9-17. Varaa aika puhelimitse.">
+  <meta property="og:title" content="Minnan salonki | Kampaamo Vaasa">
+  <meta property="og:description" content="Kampaamo Teirinkadulla Vaasassa. Leikkaukset, värikäsittelyt ja kampaukset arkisin klo 9-17.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Minnan salonki",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Teirinkatu 6",
+      "postalCode": "65350",
+      "addressLocality": "Vaasa",
+      "addressCountry": "FI"
+    },
+    "telephone": "+358400450902",
+    "email": "kappe.gm@gmail.com",
+    "openingHours": "Mo-Fr 09:00-17:00"
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:   #1e4d2b;
+      --green-mid:    #2d7a45;
+      --green-light:  #4caf71;
+      --green-pale:   #e8f5ed;
+      --green-accent: #a8d5b5;
+      --white:        #ffffff;
+      --off-white:    #f7fbf8;
+      --text-dark:    #1a2e1f;
+      --text-mid:     #3d5c46;
+      --text-light:   #6b8c74;
+      --border:       #c8e6d0;
+      --font-heading: 'Bebas Neue', sans-serif;
+      --font-body:    'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--text-dark);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ========== NAVIGATION ========== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-size: 1.7rem;
+      color: var(--green-dark);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--green-dark); }
+
+    .nav-cta {
+      background: var(--green-mid);
+      color: var(--white) !important;
+      padding: 0.55rem 1.3rem;
+      border-radius: 4px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--green-dark) !important; color: var(--white) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+      z-index: 1100;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--green-dark);
+      transition: all 0.3s;
+      border-radius: 2px;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: var(--green-dark);
+      z-index: 999;
+      padding: 1.5rem 2rem 2rem;
+      flex-direction: column;
+      gap: 0;
+      border-top: 2px solid var(--green-mid);
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      display: block;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      letter-spacing: 0.02em;
+    }
+
+    .mobile-menu a:last-child { border-bottom: none; margin-top: 1rem; }
+
+    .mobile-cta-btn {
+      background: var(--green-light) !important;
+      color: var(--green-dark) !important;
+      border-radius: 4px;
+      padding: 0.75rem 1rem !important;
+      font-weight: 600 !important;
+      text-align: center;
+      border-bottom: none !important;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 68px;
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 50%, #3a9e5f 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-shape {
+      position: absolute;
+      right: -100px;
+      top: -100px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(76,175,113,0.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-shape-2 {
+      position: absolute;
+      left: -80px;
+      bottom: -80px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(168,213,181,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Hero inner wrapper: kaksipalstainen desktopilla */
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-content {
+      /* ei enää margin-left / max-width rajoituksia */
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green-accent);
+      margin-bottom: 1.2rem;
+      background: rgba(255,255,255,0.08);
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid rgba(168,213,181,0.3);
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      color: var(--white);
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span {
+      color: var(--green-accent);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.82);
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white);
+      color: var(--green-dark);
+      padding: 0.9rem 2rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: all 0.25s;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--white);
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border-bottom: 2px solid rgba(255,255,255,0.4);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--white); }
+
+    .hero-info {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+      flex-direction: column;
+    }
+
+    .hero-info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+    }
+
+    .hero-info-item svg { color: var(--green-accent); flex-shrink: 0; }
+
+    /* Hero sidecard – oikea puoli desktopilla */
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .hero-side-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(168,213,181,0.25);
+      border-radius: 10px;
+      padding: 1.6rem 2rem;
+      width: 100%;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-side-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-side-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .hero-side-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: rgba(255,255,255,0.82);
+      font-size: 0.9rem;
+    }
+
+    .hero-side-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-accent);
+      flex-shrink: 0;
+    }
+
+    .hero-side-stat {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      width: 100%;
+    }
+
+    .hero-stat-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(168,213,181,0.2);
+      border-radius: 8px;
+      padding: 1.2rem 1rem;
+      text-align: center;
+    }
+
+    .hero-stat-box strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-stat-box span {
+      font-size: 0.78rem;
+      color: var(--green-accent);
+      font-weight: 500;
+    }
+
+    /* ========== SECTIONS ========== */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1140px; margin: 0 auto; }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--green-dark);
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ========== LOGO PALKKI ========== */
+    .logo-bar {
+      background: var(--off-white);
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-bar-title {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+    }
+
+    .logo-bar-grid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-bar-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.4rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      transition: all 0.25s;
+      cursor: default;
+      min-width: 120px;
+    }
+
+    .logo-bar-item:hover {
+      border-color: var(--green-mid);
+      box-shadow: 0 2px 12px rgba(45,122,69,0.12);
+    }
+
+    .logo-bar-item span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--border);
+      letter-spacing: 0.05em;
+      transition: color 0.25s;
+    }
+
+    .logo-bar-item:hover span { color: var(--green-mid); }
+
+    /* ========== ABOUT ========== */
+    .about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(145deg, var(--green-pale) 0%, var(--green-accent) 100%);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-placeholder::after {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      width: 180px;
+      height: 180px;
+      background: var(--green-mid);
+      opacity: 0.15;
+      border-radius: 50%;
+    }
+
+    .about-svg {
+      width: 80px;
+      height: 80px;
+      color: var(--green-mid);
+      opacity: 0.6;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: 2rem;
+      right: -1.5rem;
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .about-badge strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .about-badge span {
+      font-size: 0.75rem;
+      color: var(--green-accent);
+      font-weight: 500;
+    }
+
+    .about-text .section-title { margin-bottom: 1.4rem; }
+
+    .about-text p {
+      color: var(--text-mid);
+      margin-bottom: 1rem;
+      line-height: 1.75;
+    }
+
+    .about-details {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .about-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+    }
+
+    .about-detail-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--green-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--green-mid);
+      margin-top: 2px;
+    }
+
+    .about-detail-text strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    .about-detail-text span {
+      font-size: 0.82rem;
+      color: var(--text-light);
+    }
+
+    /* ========== BENEFITS ========== */
+    .benefits {
+      background: var(--green-pale);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .benefits-header {
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      background: var(--white);
+      padding: 1.3rem 1.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.2s;
+    }
+
+    .benefit-item:hover {
+      box-shadow: 0 4px 16px rgba(45,122,69,0.1);
+    }
+
+    .benefit-check {
+      width: 22px;
+      height: 22px;
+      background: var(--green-mid);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .benefit-check svg { width: 12px; height: 12px; color: white; }
+
+    .benefit-text strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .benefit-text p {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+
+    /* ========== SERVICES ========== */
+    .services { background: var(--white); }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: all 0.25s;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      border-color: var(--green-mid);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(45,122,69,0.12);
+    }
+
+    .service-card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card-img.s1 { background: linear-gradient(135deg, #d4edda 0%, var(--green-accent) 100%); }
+    .service-card-img.s2 { background: linear-gradient(135deg, #c8e6d0 0%, #7bc99a 100%); }
+    .service-card-img.s3 { background: linear-gradient(135deg, var(--green-pale) 0%, #9ecfb1 100%); }
+    .service-card-img.s4 { background: linear-gradient(135deg, #b8dfc7 0%, var(--green-accent) 100%); }
+    .service-card-img.s5 { background: linear-gradient(135deg, #d8ede0 0%, #6ab988 100%); }
+    .service-card-img.s6 { background: linear-gradient(135deg, #e0f2e7 0%, #8ecfa8 100%); }
+
+    .service-card-body {
+      padding: 1.4rem;
+    }
+
+    .service-card-body h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--green-dark);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card-body p {
+      font-size: 0.875rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    /* ========== MATERIAL CARDS (tyylivalinnat) ========== */
+    .styles-section { background: var(--off-white); border-top: 1px solid var(--border); }
+
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .style-card {
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: all 0.25s;
+      cursor: default;
+    }
+
+    .style-card:hover {
+      border-color: var(--green-mid);
+      box-shadow: 0 6px 20px rgba(45,122,69,0.13);
+    }
+
+    .style-card-img {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .style-card-img.c1 { background: linear-gradient(145deg, #faf7f0, #e8dcc8); }
+    .style-card-img.c2 { background: linear-gradient(145deg, #f0f4ff, #c5d5f0); }
+    .style-card-img.c3 { background: linear-gradient(145deg, #f9f0e8, #f0cfa0); }
+    .style-card-img.c4 { background: linear-gradient(145deg, #f5f0ff, #d5c5f0); }
+
+    .style-card-info {
+      padding: 1rem 1.2rem;
+    }
+
+    .style-card-info strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .style-card-info p {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    /* ========== REFERENSSIGALLERIA ========== */
+    .gallery-section { background: var(--white); }
+
+    .masonry-grid {
+      column-count: 3;
+      column-gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.2rem;
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .masonry-placeholder {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      border-radius: 6px;
+    }
+
+    .m1 { background: linear-gradient(135deg, #d4edda, var(--green-accent)); aspect-ratio: 4/5; }
+    .m2 { background: linear-gradient(135deg, #c8e6d0, #6ab988); aspect-ratio: 3/4; }
+    .m3 { background: linear-gradient(135deg, var(--green-pale), #9ecfb1); aspect-ratio: 1/1; }
+    .m4 { background: linear-gradient(135deg, #b8dfc7, var(--green-accent)); aspect-ratio: 4/3; }
+    .m5 { background: linear-gradient(135deg, #d8ede0, #5ea87a); aspect-ratio: 3/4; }
+    .m6 { background: linear-gradient(135deg, #e0f2e7, #8ecfa8); aspect-ratio: 4/5; }
+
+    .masonry-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(30,77,43,0.88) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+    }
+
+    .masonry-item:hover .masonry-overlay { opacity: 1; }
+
+    .masonry-info strong {
+      display: block;
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .masonry-info span {
+      color: var(--green-accent);
+      font-size: 0.78rem;
+    }
+
+    /* ========== CONTACT ========== */
+    .contact { background: var(--green-pale); border-top: 1px solid var(--border); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info h2 { margin-bottom: 1rem; }
+
+    .contact-info p {
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-detail-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--green-mid);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--white);
+    }
+
+    .contact-detail-row strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .contact-detail-row a,
+    .contact-detail-row span {
+      font-size: 0.95rem;
+      color: var(--green-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-detail-row a:hover { text-decoration: underline; }
+
+    /* ========== FORM ========== */
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 24px rgba(45,122,69,0.07);
+    }
+
+    .form-title {
+      font-family: var(--font-heading);
+      font-size: 1.7rem;
+      color: var(--green-dark);
+      letter-spacing: 0.04em;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.04em;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--green-mid);
+      box-shadow: 0 0 0 3px rgba(45,122,69,0.1);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--green-mid);
+      color: var(--white);
+      border: none;
+      padding: 0.95rem;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .btn-submit:hover { background: var(--green-dark); }
+
+    .form-message {
+      margin-top: 1rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .form-message.success {
+      background: var(--green-pale);
+      border: 1px solid var(--green-mid);
+      color: var(--green-dark);
+      display: block;
+    }
+
+    .form-message.error {
+      background: #fef0f0;
+      border: 1px solid #e88;
+      color: #a00;
+      display: block;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--green-dark);
+      color: rgba(255,255,255,0.7);
+      padding: 3rem 2rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      color: var(--white);
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-desc {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-col p {
+      font-size: 0.875rem;
+      line-height: 1.8;
+    }
+
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 1.5rem auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ========== ANIMATIONS ========== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .styles-grid { grid-template-columns: repeat(2, 1fr); }
+      .masonry-grid { column-count: 2; }
+      .hero-inner { grid-template-columns: 1fr; gap: 0; }
+      .hero-side { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 1.2rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-inner { padding: 3rem 1.5rem; }
+      .hero-side { display: none; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-badge { right: 1rem; }
+
+      .benefits-grid { grid-template-columns: 1fr; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .styles-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .masonry-grid { column-count: 2; }
+
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      section { padding: 3.5rem 1.2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .styles-grid { grid-template-columns: 1fr 1fr; }
+      .masonry-grid { column-count: 1; }
+      .hero h1 { font-size: 3.2rem; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav role="navigation" aria-label="Päänavigaatio">
+    <a href="#" class="nav-logo" aria-label="Minnan salonki – etusivu">Minnan salonki</a>
+    <ul class="nav-links">
+      <li><a href="#meista">Meistä</a></li>
+      <li><a href="#palvelut">Palvelut</a></li>
+      <li><a href="#galleria">Galleria</a></li>
+      <li><a href="#yhteystiedot">Yhteystiedot</a></li>
+      <li><a href="#yhteystiedot" class="nav-cta">Varaa aika</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Avaa valikko" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobiilinavigaatio">
+    <a href="#meista" class="mobile-link">Meistä</a>
+    <a href="#palvelut" class="mobile-link">Palvelut</a>
+    <a href="#galleria" class="mobile-link">Galleria</a>
+    <a href="#yhteystiedot" class="mobile-link">Yhteystiedot</a>
+    <a href="#yhteystiedot" class="mobile-cta-btn">Varaa aika</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Etusivu">
+    <div class="hero-shape" aria-hidden="true"></div>
+    <div class="hero-shape-2" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-tag">Kampaamo Vaasa</div>
+        <h1>
+          Minnan
+          <span>Salonki</span>
+        </h1>
+        <p class="hero-desc">
+          Vaasan Teirinkadulla tarjoamme leikkaukset, värikäsittelyt ja kampaukset. Varaa aika puhelimitse tai täyttämällä lomake.
+        </p>
+        <div class="hero-actions">
+          <a href="#yhteystiedot" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .92h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Varaa aika
+          </a>
+          <a href="#palvelut" class="btn-secondary">
+            Katso palvelut
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="hero-info">
+          <div class="hero-info-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Maanantaista perjantaihin klo 9–17
+          </div>
+          <div class="hero-info-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Teirinkatu 6, 65350 Vaasa
+          </div>
+        </div>
+      </div>
+
+      <!-- Oikea puoli: täyttää tyhjän tilan desktopilla -->
+      <div class="hero-side" aria-hidden="true">
+        <div class="hero-side-card">
+          <h3>Palvelumme</h3>
+          <ul class="hero-side-list">
+            <li>Leikkaukset – naiset, miehet, lapset</li>
+            <li>Värikäsittelyt &amp; balayage</li>
+            <li>Juhla- ja häätampaukset</li>
+            <li>Hiushoidot &amp; permanentti</li>
+            <li>Hiustenpidennykset</li>
+          </ul>
+        </div>
+        <div class="hero-side-stat">
+          <div class="hero-stat-box">
+            <strong>10+</strong>
+            <span>vuotta Vaasassa</span>
+          </div>
+          <div class="hero-stat-box">
+            <strong>Ma–Pe</strong>
+            <span>klo 9–17</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO PALKKI -->
+  <div class="logo-bar" aria-label="Käyttämämme ammattituotesarjat">
+    <p class="logo-bar-title">Käytämme näitä ammattilaistuotesarjoja</p>
+    <div class="logo-bar-grid">
+      <div class="logo-bar-item" aria-label="Wella"><span>WELLA</span></div>
+      <div class="logo-bar-item" aria-label="Schwarzkopf"><span>SCHWARZKOPF</span></div>
+      <div class="logo-bar-item" aria-label="L'Oréal"><span>L'ORÉAL</span></div>
+      <div class="logo-bar-item" aria-label="Goldwell"><span>GOLDWELL</span></div>
+      <div class="logo-bar-item" aria-label="Keune"><span>KEUNE</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="meista" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-placeholder" aria-label="Minnan salongin tilat">
+            <svg class="about-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </div>
+          <div class="about-badge" aria-label="Vuosia Vaasassa">
+            <strong>10+</strong>
+            <span>vuotta Vaasassa</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <p class="section-tag">Meistä</p>
+          <h2 class="section-title" id="about-heading">Minna luo uusia tyylejä Vaasassa</h2>
+          <p>Minnan salonki on toiminut Vaasassa jo yli kymmenen vuotta. Leikkaamme ja värjäämme hiukset aina toiveidesi mukaisesti.</p>
+          <p>Varaa aika soittamalla numeroon 040 0450902 tai täytä yhteydenottolomake.</p>
+          <div class="about-details">
+            <div class="about-detail">
+              <div class="about-detail-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div class="about-detail-text">
+                <strong>Aukioloajat</strong>
+                <span>Maanantaista perjantaihin klo 9–17</span>
+              </div>
+            </div>
+            <div class="about-detail">
+              <div class="about-detail-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="about-detail-text">
+                <strong>Sijainti</strong>
+                <span>Teirinkatu 6, Vaasa</span>
+              </div>
+            </div>
+            <div class="about-detail">
+              <div class="about-detail-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8"/></svg>
+              </div>
+              <div class="about-detail-text">
+                <strong>Puhelin</strong>
+                <span>040 0450902</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="benefits" aria-labelledby="benefits-heading">
+    <div class="container">
+      <div class="benefits-header">
+        <p class="section-tag">Miksi Minnan salonki?</p>
+        <h2 class="section-title" id="benefits-heading">Mitä sinä saat meiltä</h2>
+      </div>
+      <div class="benefits-grid" role="list">
+        <div class="benefit-item fade-up" role="listitem">
+          <div class="benefit-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="benefit-text">
+            <strong>Ajan saa usein jo samalle viikolle</strong>
+            <p>Soittaessasi pyrimme aina löytämään sinulle ajan lähipäiville.</p>
+          </div>
+        </div>
+        <div class="benefit-item fade-up" role="listitem">
+          <div class="benefit-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="benefit-text">
+            <strong>Hinta sovitaan puhelimessa</strong>
+            <p>Käynnin hinta käydään läpi selkeästi ennen ajanvarausta.</p>
+          </div>
+        </div>
+        <div class="benefit-item fade-up" role="listitem">
+          <div class="benefit-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="benefit-text">
+            <strong>Sama kampaaja joka kerta</strong>
+            <p>Minna tuntee hiuksesi ja toiveesi. Sinun ei tarvitse selittää kaikkea uudelleen.</p>
+          </div>
+        </div>
+        <div class="benefit-item fade-up" role="listitem">
+          <div class="benefit-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="benefit-text">
+            <strong>Leikkaus kestää noin 45 minuuttia</strong>
+            <p>Värjäykset ja kampaukset aikataulutetaan tarkemmin ennakkoon.</p>
+          </div>
+        </div>
+        <div class="benefit-item fade-up" role="listitem">
+          <div class="benefit-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="benefit-text">
+            <strong>Tuotteet sopivat herkälle päänahalle</strong>
+            <p>Käytämme ihonystävällisiä värejä ja hoitoaineita.</p>
+          </div>
+        </div>
+        <div class="benefit-item fade-up" role="listitem">
+          <div class="benefit-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="benefit-text">
+            <strong>Ajanvaraus onnistuu myös viestillä</strong>
+            <p>Täytä lomake tai lähetä viesti. Vastaamme samana arkipäivänä.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PALVELUT -->
+  <section class="services" id="palvelut" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <p class="section-tag">Palvelut</p>
+          <h2 class="section-title" id="services-heading">Palvelut hiuksillesi</h2>
+        </div>
+        <a href="#yhteystiedot" class="btn-primary" style="background:var(--green-mid);color:var(--white);border:2px solid var(--green-mid);">Varaa aika</a>
+      </div>
+      <div class="services-grid">
+        <article class="service-card fade-up">
+          <div class="service-card-img s1" aria-hidden="true">✂️</div>
+          <div class="service-card-body">
+            <h3>Leikkaukset</h3>
+            <p>Naisten-, miesten- ja lastenleikkaukset. Palvelu sisältää pesun, leikkauksen ja föönauksen. Kesto noin 45-60 minuuttia.</p>
+          </div>
+        </article>
+        <article class="service-card fade-up">
+          <div class="service-card-img s2" aria-hidden="true">🎨</div>
+          <div class="service-card-body">
+            <h3>Värikäsittelyt</h3>
+            <p>Koko pään värjäys, juuriväri, raidat ja balayage. Värikäsittelyn kesto ja hinta sovitaan aina ennakkoon.</p>
+          </div>
+        </article>
+        <article class="service-card fade-up">
+          <div class="service-card-img s3" aria-hidden="true">💇</div>
+          <div class="service-card-body">
+            <h3>Kampaukset</h3>
+            <p>Juhla-, hää- ja arki-illan kampaukset. Varaa juhlatilaisuuteen aika vähintään viikko etukäteen.</p>
+          </div>
+        </article>
+        <article class="service-card fade-up">
+          <div class="service-card-img s4" aria-hidden="true">💆</div>
+          <div class="service-card-body">
+            <h3>Hiushoidot</h3>
+            <p>Syvähoito kuiville tai vaurioituneille hiuksille. Hoito voidaan lisätä leikkauksen tai värjäyksen yhteyteen.</p>
+          </div>
+        </article>
+        <article class="service-card fade-up">
+          <div class="service-card-img s5" aria-hidden="true">〰️</div>
+          <div class="service-card-body">
+            <h3>Permanentti</h3>
+            <p>Permanentti luo kiharan tai aallon hiuksiisi. Kesto noin 2-3 tuntia. Kysy sopivuudesta, jos hiuksesi on aiemmin värjätty.</p>
+          </div>
+        </article>
+        <article class="service-card fade-up">
+          <div class="service-card-img s6" aria-hidden="true">✨</div>
+          <div class="service-card-body">
+            <h3>Hiustenpidennykset</h3>
+            <p>Keratiinikapseli- tai teippipidennykset. Saatavuus ja sopivuus selvitetään aina konsultaatiossa.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYYLIVALINNAT -->
+  <section class="styles-section" aria-labelledby="styles-heading">
+    <div class="container">
+      <p class="section-tag">Inspiraatiot</p>
+      <h2 class="section-title" id="styles-heading">Löydä hiuksillesi uusi tyyli</h2>
+      <p class="section-lead">Tuo mukanasi inspiraatiokuva tai kuvaile unelmien tyyliäsi.</p>
+      <div class="styles-grid">
+        <div class="style-card fade-up">
+          <div class="style-card-img c1" aria-hidden="true">🌾</div>
+          <div class="style-card-info">
+            <strong>Luonnonvärit</strong>
+            <p>Ruskeat, vaaleat ja punasävyt. Saumaton siirtymä juuresta latvaan.</p>
+          </div>
+        </div>
+        <div class="style-card fade-up">
+          <div class="style-card-img c2" aria-hidden="true">❄️</div>
+          <div class="style-card-info">
+            <strong>Viileät sävyt</strong>
+            <p>Tuhkablondi, platina ja hopeasävyt. Sopii erityisesti vaaleille hiuksille.</p>
+          </div>
+        </div>
+        <div class="style-card fade-up">
+          <div class="style-card-img c3" aria-hidden="true">☀️</div>
+          <div class="style-card-info">
+            <strong>Aurinkoraidat</strong>
+            <p>Balayage ja highlights. Luomme kesäisen efektin ilman jyrkkää rajalinjaa.</p>
+          </div>
+        </div>
+        <div class="style-card fade-up">
+          <div class="style-card-img c4" aria-hidden="true">🪄</div>
+          <div class="style-card-info">
+            <strong>Rohkeat sävyt</strong>
+            <p>Violetti, sininen, pinkki. Toteutamme myös persoonallisuuttasi korostavia värejä.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERIA -->
+  <section class="gallery-section" id="galleria" aria-labelledby="gallery-heading">
+    <div class="container">
+      <p class="section-tag">Galleria</p>
+      <h2 class="section-title" id="gallery-heading">Valmiit työt</h2>
+      <p class="section-lead">Asiakkaiden luvalla otettuja kuvia Minnan Salongin toteuttamista töistä.</p>
+      <div class="masonry-grid" role="list" aria-label="Valokuvia kampaamotöistä">
+        <div class="masonry-item fade-up" role="listitem">
+          <div class="masonry-placeholder m1" aria-hidden="true">💇‍♀️</div>
+          <div class="masonry-overlay">
+            <div class="masonry-info">
+              <strong>Balayage + leikkaus</strong>
+              <span>Vaasa</span>
+            </div>
+          </div>
+        </div>
+        <div class="masonry-item fade-up" role="listitem">
+          <div class="masonry-placeholder m2" aria-hidden="true">🎨</div>
+          <div class="masonry-overlay">
+            <div class="masonry-info">
+              <strong>Koko pään värjäys, tuhkablondi</strong>
+              <span>Vaasa</span>
+            </div>
+          </div>
+        </div>
+        <div class="masonry-item fade-up" role="listitem">
+          <div class="masonry-placeholder m3" aria-hidden="true">✨</div>
+          <div class="masonry-overlay">
+            <div class="masonry-info">
+              <strong>Juhlakampaus</strong>
+              <span>Vaasa</span>
+            </div>
+          </div>
+        </div>
+        <div class="masonry-item fade-up" role="listitem">
+          <div class="masonry-placeholder m4" aria-hidden="true">💆‍♀️</div>
+          <div class="masonry-overlay">
+            <div class="masonry-info">
+              <strong>Raidat, luonnonvaalea</strong>
+              <span>Vaasa</span>
+            </div>
+          </div>
+        </div>
+        <div class="masonry-item fade-up" role="listitem">
+          <div class="masonry-placeholder m5" aria-hidden="true">✂️</div>
+          <div class="masonry-overlay">
+            <div class="masonry-info">
+              <strong>Leikkaus + hoito</strong>
+              <span>Vaasa</span>
+            </div>
+          </div>
+        </div>
+        <div class="masonry-item fade-up" role="listitem">
+          <div class="masonry-placeholder m6" aria-hidden="true">🌿</div>
+          <div class="masonry-overlay">
+            <div class="masonry-info">
+              <strong>Permanentti, pehmeä aalto</strong>
+              <span>Vaasa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YHTEYSTIEDOT -->
+  <section class="contact" id="yhteystiedot" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="section-tag">Ota yhteyttä</p>
+          <h2 class="section-title" id="contact-heading">Varaa aika tai kysy lisää</h2>
+          <p>Voit varata ajan soittamalla tai täyttämällä lomakkeen. Vastaamme viesteihin samana arkipäivänä.</p>
+          <div class="contact-details">
+            <div class="contact-detail-row">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .92h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <strong>Puhelin</strong>
+                <a href="tel:+358400450902">040 0450902</a>
+              </div>
+            </div>
+            <div class="contact-detail-row">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <strong>Sähköposti</strong>
+                <a href="mailto:kappe.gm@gmail.com">kappe.gm@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-detail-row">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <strong>Osoite</strong>
+                <span>Teirinkatu 6, 65350 Vaasa</span>
+              </div>
+            </div>
+            <div class="contact-detail-row">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div>
+                <strong>Aukioloajat</strong>
+                <span>Maanantaista perjantaihin klo 9–17</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <h3 class="form-title">Lähetä viesti</h3>
+          <form id="contactForm" action="https://formsubmit.co/kappe.gm@gmail.com" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="Yhteydenotto – Minnan salonki">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Nimi *</label>
+                <input type="text" id="name" name="name" required autocomplete="name" placeholder="Etunimi Sukunimi">
+              </div>
+              <div class="form-group">
+                <label for="phone">Puhelinnumero *</label>
+                <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="040 1234567">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Sähköposti</label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="sinä@esimerkki.fi">
+            </div>
+            <div class="form-group">
+              <label for="service">Palvelu</label>
+              <select id="service" name="service">
+                <option value="">Valitse palvelu...</option>
+                <option value="leikkaus">Leikkaus</option>
+                <option value="varikasittely">Värikäsittely</option>
+                <option value="kampaus">Kampaus</option>
+                <option value="hiushoito">Hiushoito</option>
+                <option value="permanent">Permanentti</option>
+                <option value="pidennykset">Hiustenpidennykset</option>
+                <option value="muu">Muu / kysy lisää</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Viesti *</label>
+              <textarea id="message" name="message" required placeholder="Kerro toiveistasi tai kysymyksistäsi..." aria-describedby="messageHint"></textarea>
+              <span id="messageHint" style="font-size:0.78rem;color:var(--text-light);margin-top:0.3rem;display:block;">Esim. toivottu aika tai palvelu.</span>
+            </div>
+            <button type="submit" class="btn-submit">Lähetä viesti</button>
+            <div class="form-message" id="formMessage" role="alert" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <span class="footer-brand-name">Minnan salonki</span>
+        <p class="footer-desc">Kampaamo Vaasassa. Tarjoamme leikkaukset, värikäsittelyt ja kampaukset arkisin maanantaista perjantaihin.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Sivusto</h4>
+        <ul>
+          <li><a href="#meista">Meistä</a></li>
+          <li><a href="#palvelut">Palvelut</a></li>
+          <li><a href="#galleria">Galleria</a></li>
+          <li><a href="#yhteystiedot">Yhteystiedot</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Yhteystiedot</h4>
+        <p>
+          Teirinkatu 6<br>
+          65350 Vaasa<br><br>
+          <a href="tel:+358400450902" style="color:rgba(255,255,255,0.65);text-decoration:none;">040 0450902</a><br>
+          <a href="mailto:kappe.gm@gmail.com" style="color:rgba(255,255,255,0.65);text-decoration:none;">kappe.gm@gmail.com</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Minnan salonki. Kaikki oikeudet pidätetään.</span>
+      <span>Kampaamo Vaasa</span>
+    </div>
+  </footer>
+
+  <script>
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link, .mobile-cta-btn');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Scroll animations
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const siblings = [...fadeEls].filter(el =>
+            el.closest('section') === entry.target.closest('section')
+          );
+          const idx = siblings.indexOf(entry.target);
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, idx * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Nav scroll effect
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        nav.style.boxShadow = '0 2px 20px rgba(30,77,43,0.1)';
+      } else {
+        nav.style.boxShadow = 'none';
+      }
+    }, { passive: true });
+
+    // Contact form
+    const form = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !phone || !message) {
+        formMessage.className = 'form-message error';
+        formMessage.textContent = 'Täytä vähintään nimi, puhelinnumero ja viesti.';
+        return;
+      }
+
+      const submitBtn = form.querySelector('.btn-submit');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Lähetetään...';
+
+      try {
+        const data = new FormData(form);
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' }
+        });
+
+        if (response.ok) {
+          formMessage.className = 'form-message success';
+          formMessage.textContent = 'Viesti lähetetty! Palaamme asiaan saman arkipäivän aikana.';
+          form.reset();
+        } else {
+          throw new Error('Virhe');
+        }
+      } catch {
+        formMessage.className = 'form-message error';
+        formMessage.textContent = 'Viestin lähetys epäonnistui. Soita numeroon 040 0450902.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Lähetä viesti';
+      }
+    });
+  </script>
+</body>
+</html>
